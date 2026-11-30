@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS employee_payroll CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE employee_payroll;
+CREATE TABLE IF NOT EXISTS employees (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ employee_code VARCHAR(30) NOT NULL UNIQUE,
+ full_name VARCHAR(120) NOT NULL,
+ department VARCHAR(100) NOT NULL,
+ designation VARCHAR(100) NOT NULL,
+ basic_salary DECIMAL(12,2) NOT NULL,
+ other_allowances DECIMAL(12,2) NOT NULL DEFAULT 0,
+ other_deductions DECIMAL(12,2) NOT NULL DEFAULT 0,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
